@@ -24,7 +24,16 @@ ISR_NOERR 3
 ISR_NOERR 4
 ISR_NOERR 5
 ISR_NOERR 6
-ISR_NOERR 7
+; #NM (Device Not Available, vector 7): clear CR0.TS/EM and retry instruction
+isr7:
+    push eax
+    clts
+    mov eax, cr0
+    and eax, 0xFFFFFFF3
+    or  eax, 0x00000002
+    mov cr0, eax
+    pop eax
+    iretd
 ISR_ERR   8
 ISR_NOERR 9
 ISR_ERR   10
